@@ -1,0 +1,13 @@
+SELECT 
+o.id as order_id, c.name as customer, e.last_name as employee, 
+p.name as product, od.quantity, cat.name as category, s.name as supplier, 
+sh.name as shipper, o.date 
+FROM orders as o
+INNER JOIN customers as c ON o.customer_id=c.id 
+INNER JOIN employees as e ON o.employee_id=e.employee_id
+INNER JOIN order_details as od ON od.order_id=o.id
+INNER JOIN products as p ON od.product_id=p.id
+INNER JOIN categories as cat ON p.category_id=cat.id 
+INNER JOIN suppliers as s ON p.supplier_id=s.id 
+INNER JOIN shippers as sh ON o.shipper_id=sh.id
+WHERE e.employee_id > 3 AND e.employee_id <= 10;
